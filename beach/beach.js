@@ -304,16 +304,13 @@
     rnd = mulberry32(7);
     const bodyStyle = document.body.style;
     bodyStyle.setProperty("--paint-mint", tile("#e9f5f2", ["#ffffff", "#e6f4f0", "#d3ece8", "#f4fbf9", "#c4e4e3"], { amin: .3, amax: .7 }));
-    bodyStyle.setProperty("--paint-teal", tile("#3ab7b9", ["#2bb3c0", "#56c49a", "#a9dd6a", "#1f9fb0"], { n: 7000, amin: .15, amax: .5 }));
     bodyStyle.setProperty("--paint-white", tile("#fbfdfc", ["#ffffff", "#eef6f4", "#e3efec"], { n: 4000, angle: 0, amin: .4, amax: .8 }));
-    bodyStyle.setProperty("--paint-sea", tile("#2a78d6", ["#1f5fd8", "#2a7fe0", "#1d9bc4", "#3fb6c8", "#174bb8"], { n: 3500, angle: 0, spread: .08, lmin: 14, lmax: 50, amin: .25, amax: .6 }));
 
     /* =====================================================================
        La cabecera: composición, capas y animación
        ===================================================================== */
     const hero = document.getElementById("hero");
     const canvas = document.getElementById("collage");
-    const titleEl = document.getElementById("hero-title");
     if (!hero || !canvas) return;
     const ctx = canvas.getContext("2d");
 
@@ -327,8 +324,11 @@
         canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
         rnd = mulberry32(44);
         const mobile = W < 760;
-        const tr = titleEl.getBoundingClientRect(), hr = hero.getBoundingClientRect();
-        const titleRight = tr.right - hr.left, titleBottom = tr.bottom - hr.top;
+        placeNote(mobile);
+        const hr = hero.getBoundingClientRect();
+        // en escritorio la nota ocupa la esquina de arriba a la izquierda; en móvil va debajo
+        const nr = (mobile || !note ? hero.querySelector("nav") : note).getBoundingClientRect();
+        const titleRight = nr.right - hr.left, titleBottom = nr.bottom - hr.top;
 
         // --- posiciones (escritorio = la propuesta F; móvil = apilado) ---
         let L;
@@ -425,8 +425,6 @@
         ];
 
         S = { L, bg, tex, TW, sun, sea, seaPath, seaBox, panel, palms, turtles, bubbles: [], small, smallS: L.turtles[1] };
-        placeNote(mobile);
-        updateCount();
         canvas.classList.add("ready");
     }
 
@@ -446,35 +444,23 @@
     /* --- easter egg: cada click en el mar trae una tortuga nueva --- */
     const MAX_TURTLES = 14;
     const note = document.getElementById("note");
-    const countEl = document.getElementById("turtle-count");
     function placeNote(mobile) {
         if (!note) return;
-        const pieces = document.querySelector(".pieces");
-        if (mobile && note.parentNode === hero && pieces) {
-            pieces.parentNode.insertBefore(note, pieces);
+        if (mobile && note.parentNode === hero) {
+            hero.after(note);
             note.classList.add("note-flow");
         } else if (!mobile && note.parentNode !== hero) {
             hero.appendChild(note);
             note.classList.remove("note-flow");
         }
     }
-    function updateCount() {
-        if (!countEl || !S) return;
-        const n = S.turtles.length;
-        let msg = `turtles in the sea: ${n}`;
-        if (n >= MAX_TURTLES) msg += " · the sea is full. the turtles thank you 🐢";
-        else if (n >= 10) msg += " · ok, this is getting serious";
-        else if (n >= 5) msg += " · a turtle train!";
-        countEl.textContent = msg;
-    }
     hero.addEventListener("click", e => {
         if (!S) return;
         const r = hero.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
         if (!pointIn(S.seaPath, x, y)) return;
         for (let i = 0; i < 7; i++) S.bubbles.push({ x: x + (Math.random() - .5) * 24, y: y + (Math.random() - .5) * 12, r: 2 + Math.random() * 4, life: Math.random() * 500 });
-        if (S.turtles.length >= MAX_TURTLES) { updateCount(); return; }
+        if (S.turtles.length >= MAX_TURTLES) return;
         S.turtles.push({ x, y, a: Math.random() * 6.283, v: 0, spr: S.small, s: S.smallS, frame: Math.random() * 8 });
-        updateCount();
         if (reduceMotion) frame(performance.now());
     });
 

@@ -1,7 +1,6 @@
 /* =====================================================================
-   /beach: collage pintado con ceras (versión "F"), página aparte.
-   Fondo menta claro, trozos de cielo y mar, palmeras dibujadas,
-   tortugas nadando y algún glitch. El dibujo lo hace beach.js.
+   /beach: la playa secreta (easter egg). Collage pintado con ceras:
+   cielo, mar con tortugas, palmeras y algún glitch. El dibujo lo hace beach.js.
    ===================================================================== */
 
 body.beach {
@@ -31,7 +30,7 @@ body.beach ::selection { background: #bfe3ec; }
 /* ---------- Cabecera ---------- */
 .hero {
     position: relative;
-    height: clamp(560px, 62vw, 900px);
+    height: max(560px, min(100svh, 900px));
     overflow: hidden;
 }
 .hero canvas {
@@ -72,26 +71,14 @@ body.beach ::selection { background: #bfe3ec; }
 .hero nav a { color: var(--ink); font-weight: 400; }
 .hero nav a.active { border-bottom: 2px solid var(--red); }
 
-.hero-title {
-    position: absolute;
-    z-index: 2;
-    left: clamp(20px, 4vw, 56px);
-    top: clamp(64px, 6.6vw, 96px);
-    margin: 0;
-    font-weight: 300;
-    font-size: clamp(30px, 3.5vw, 54px);
-    line-height: 1.08;
-    letter-spacing: -0.03em;
-    pointer-events: none;
-}
 
 /* ---------- Notita de "has encontrado la playa" ---------- */
 .note {
     position: absolute;
     z-index: 3;
     left: clamp(20px, 4vw, 56px);
-    top: calc(clamp(64px, 6.6vw, 96px) + clamp(30px, 3.5vw, 54px) * 2.4 + 20px);
-    width: 270px;
+    top: clamp(70px, 7vw, 104px);
+    width: 345px;
     padding: 14px 16px 12px;
     background-color: #fbfdfc;
     background-image: var(--paint-white, none);
@@ -115,7 +102,6 @@ body.beach ::selection { background: #bfe3ec; }
 .note p { margin: 0 0 4px; }
 .note b { font-weight: 500; }
 .note .tip { margin: 8px 0 0; font-size: 11.5px; color: rgba(16, 19, 26, .62); }
-.note .tip + .tip { margin-top: 2px; }
 @keyframes note-in {
     from { opacity: 0; transform: translateY(12px) rotate(-7deg); }
     to   { opacity: 1; transform: rotate(-2.2deg); }
@@ -130,69 +116,6 @@ body.beach ::selection { background: #bfe3ec; }
     margin: 22px auto 0;
 }
 
-/* ---------- Trozos de abajo ---------- */
-.pieces {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 40px clamp(16px, 4vw, 40px) 20px;
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 34px 28px;
-    align-items: start;
-}
-.piece {
-    position: relative;
-    padding: 20px 24px 22px;
-    background-color: #fff;
-    background-size: 420px 420px;
-    box-shadow: 0 18px 30px -26px rgba(16, 19, 26, .55);
-}
-.piece-teal {
-    grid-column: 1 / span 5;
-    background-color: var(--teal);
-    background-image: var(--paint-teal, none);
-    transform: rotate(-.8deg);
-}
-.piece-white {
-    grid-column: 7 / span 6;
-    margin-top: 46px;
-    background-image: var(--paint-white, none);
-    transform: rotate(.5deg);
-}
-.piece-sea {
-    grid-column: 1 / -1;
-    background-color: var(--sea);
-    background-image: var(--paint-sea, none);
-    transform: rotate(-.25deg);
-    color: #fff;
-}
-.label {
-    margin: 0 0 10px;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-}
-.label::before { content: "✦ "; color: var(--red); }
-.piece p { margin: 0 0 10px; }
-.piece p:last-child { margin-bottom: 0; }
-.piece a {
-    color: var(--ink);
-    font-weight: 500;
-    text-decoration: underline;
-    text-decoration-color: var(--red);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 4px;
-}
-.piece a:hover { color: var(--blue); }
-
-.music-list {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-}
-.music-list iframe { display: block; border-radius: 12px; }
-
 body.beach footer {
     max-width: 1080px;
     margin: 30px auto 0;
@@ -206,7 +129,4 @@ body.beach footer {
 @media (max-width: 760px) {
     .hero { height: auto; aspect-ratio: 390 / 600; }
     .note.note-flow { margin-left: 16px; margin-right: 16px; }
-    .pieces { grid-template-columns: 1fr; gap: 26px; }
-    .piece { grid-column: 1 / -1 !important; margin-top: 0 !important; transform: none !important; }
-    .music-list { grid-template-columns: 1fr; }
 }
