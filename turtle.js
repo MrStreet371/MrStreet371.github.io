@@ -5,9 +5,16 @@
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
 
+    // Colores de burbujas/chispas desde el CSS de la página (con valores por defecto)
+    const css = getComputedStyle(document.body);
+    const cssVar = (name, fallback) => css.getPropertyValue(name).trim() || fallback;
+    const BUBBLE = cssVar("--bubble", "#e6f0ff");
+    const BUBBLE_DOT = cssVar("--bubble-dot", "#cfe3ff");
+    const SPARKS = [cssVar("--sun", "#ffd84a"), cssVar("--coral", "#f4f7ff")];
+
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const P = 6;            // tamaño de cada "pixel" del pixel art, en px de pantalla
+    const P = window.innerWidth < 600 ? 4 : 5;            // tamaño de cada "pixel" del pixel art, en px de pantalla
     const COLORS = {
         G: "#2e7d4f",       // caparazón oscuro
         g: "#57b87a",       // caparazón claro
@@ -50,8 +57,22 @@
 
     const snap = v => Math.round(v / P) * P;
 
-    const turtle = { x: vw - W - 40, y: vh - H - 60, facing: -1, frame: 0, frameT: 0 };
-    const mouse = { x: null, y: null };
+    // "Casa" de la tortuga: si en la página hay un elemento con data-turtle-home
+    // (el mar de la cabecera), cuando el ratón está quieto vuelve a nadar allí.
+    const homeEl = document.querySelector("[data-turtle-home]");
+    const IDLE_MS = 6000;
+    function homeTarget(now) {
+        if (!homeEl) return { x: vw - W - 40, y: vh - H - 60 };
+        const r = homeEl.getBoundingClientRect();
+        return {
+            x: r.left + r.width * (0.36 + 0.24 * Math.sin(now / 7000)),
+            y: r.top + r.height * (0.73 + 0.03 * Math.sin(now / 2300)),
+        };
+    }
+
+    const start = homeTarget(performance.now());
+    const turtle = { x: start.x, y: start.y, facing: 1, frame: 0, frameT: 0 };
+    const mouse = { x: null, y: null, last: -Infinity };
     const particles = [];
     let lastSpawn = 0;
 
@@ -73,7 +94,7 @@
             kind: "spark", x, y,
             vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
             life: 0, max: 35 + Math.random() * 20,
-            color: Math.random() < 0.5 ? "#ffd84a" : "#f4f7ff",
+            color: SPARKS[Math.random() < 0.5 ? 0 : 1],
         });
     }
 
@@ -83,6 +104,7 @@
         mouse.x = e.clientX;
         mouse.y = e.clientY;
         const now = performance.now();
+        mouse.last = now;
         if (now - lastSpawn > 45) {
             lastSpawn = now;
             spawnBubble(mouse.x + (Math.random() - 0.5) * 10, mouse.y, Math.random() < 0.35);
@@ -93,6 +115,12 @@
         onMove(e);
         for (let i = 0; i < 14; i++) spawnSpark(e.clientX, e.clientY);
     }, { passive: true });
+
+    // Comando "turtle" de la terminal: fiesta de burbujas y estrellitas
+    window.addEventListener("turtle:party", () => {
+        for (let i = 0; i < 24; i++) spawnSpark(turtle.x, turtle.y);
+        for (let i = 0; i < 10; i++) spawnBubble(turtle.x + (Math.random() - 0.5) * W, turtle.y, Math.random() < 0.5);
+    });
 
     function drawTurtle() {
         const rows = FRAMES[turtle.frame];
@@ -120,11 +148,11 @@
             ctx.fillStyle = p.color;
             ctx.fillRect(x, y, P, P);
         } else if (p.kind === "dot") {
-            ctx.fillStyle = "#cfe3ff";
+            ctx.fillStyle = BUBBLE_DOT;
             ctx.fillRect(x, y, P, P);
         } else {
             // burbuja de 4x4 pixels con hueco en medio
-            ctx.fillStyle = "#e6f0ff";
+            ctx.fillStyle = BUBBLE;
             const s = P - 2;   // burbujas un poco más finas que la tortuga
             ctx.fillRect(x + s, y, s * 2, s);
             ctx.fillRect(x + s, y + s * 3, s * 2, s);
@@ -139,21 +167,24 @@
         const dt = Math.min(50, now - last) / 16.67;   // 1 = un fotograma a 60fps
         last = now;
 
-        // La tortuga nada (despacito) hacia el ratón y se para cuando está cerca
+        // La tortuga nada (despacito) hacia el ratón; si el ratón está quieto
+        // un rato, vuelve a pasear por su mar.
         let moving = false;
-        if (mouse.x !== null) {
-            const tx = mouse.x - turtle.facing * (W / 2 + 10);
-            const ty = mouse.y;
-            const dx = tx - turtle.x, dy = ty - turtle.y;
-            const dist = Math.hypot(dx, dy);
-            if (dist > 8) {
-                const speed = Math.min(dist * 0.035, 3.2) * dt;
-                turtle.x += (dx / dist) * speed;
-                turtle.y += (dy / dist) * speed;
-                moving = true;
-            }
+        const following = mouse.x !== null && now - mouse.last < IDLE_MS;
+        const goal = following ? { x: mouse.x - turtle.facing * (W / 2 + 10), y: mouse.y } : homeTarget(now);
+        const dx = goal.x - turtle.x, dy = goal.y - turtle.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist > 4) {
+            const speed = Math.min(dist * (following ? 0.035 : 0.02), following ? 3.2 : 2.2) * dt;
+            turtle.x += (dx / dist) * speed;
+            turtle.y += (dy / dist) * speed;
+            moving = true;
+        }
+        if (following) {
             if (mouse.x > turtle.x + 30) turtle.facing = 1;
             else if (mouse.x < turtle.x - 30) turtle.facing = -1;
+        } else if (Math.abs(dx) > 6) {
+            turtle.facing = dx > 0 ? 1 : -1;
         }
 
         turtle.frameT += dt;
@@ -187,10 +218,11 @@
     }
 
     if (reduceMotion) {
-        // Sin animaciones: la tortuga se queda quieta en su esquina.
+        // Sin animaciones: la tortuga se queda quieta en su sitio.
         drawTurtle();
         window.addEventListener("resize", () => {
-            turtle.x = vw - W - 40; turtle.y = vh - H - 60;
+            const h = homeTarget(0);
+            turtle.x = h.x; turtle.y = h.y;
             ctx.clearRect(0, 0, vw, vh);
             drawTurtle();
         });
