@@ -8,6 +8,8 @@
     --sun: #e9b824;           /* amarillo */
     --line: #e3ebe9;
     --mono: "IBM Plex Mono", Menlo, Consolas, monospace;
+    --sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+    --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
 }
 
 ::selection {
@@ -15,32 +17,41 @@
 }
 
 body {
-    font-family: "EB Garamond", Garamond, "Times New Roman", serif;
-    font-size: 19px;
+    font-family: var(--sans);
+    font-size: 17px;
     max-width: 800px;
     margin: 0 auto;
     padding: 20px;
-    line-height: 1.6;
+    line-height: 1.65;
     color: var(--ink);
     background: #ffffff;
 }
 
-/* Títulos, menú y datos en monoespaciada (toque retro digital);
-   el texto corrido sigue en Garamond para que se lea bien */
-h1, h2, h3, nav, .subtitle, .meta, .contact-links, .tags,
-.btn, .cv-date, .report-link, footer {
+/* Tipografía: texto en Instrument Sans, nombre y títulos grandes en
+   Instrument Serif, y fechas/datos en monoespaciada pequeña */
+.subtitle, .meta, .tags, .cv-date, .report-link, footer {
     font-family: var(--mono);
 }
 
-h1, h2, h3 {
-    font-weight: 500;
-    letter-spacing: -0.01em;
+h1, h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.05;
+}
+h3 {
+    font-family: var(--sans);
+    font-weight: 600;
+    letter-spacing: -0.005em;
 }
 
-h1 { font-size: 1.6em; }
-h2 { font-size: 1.35em; }
-h3 { font-size: 1.05em; }
+h1 { font-size: 2.6em; }
+h2 { font-size: 2em; }
+h3 { font-size: 1.1em; }
 
+
+/* Enlaces sueltos en el texto, en turquesa */
+a { color: var(--accent); }
 
 /* Subrayado amarillo al pasar el ratón por cualquier enlace */
 a:hover {
@@ -63,7 +74,7 @@ nav ul {
 nav a {
     text-decoration: none;
     color: var(--accent);
-    font-weight: bold;
+    font-weight: 600;
 }
 
 nav a.active {
@@ -140,7 +151,7 @@ nav a.active {
 .contact-links a {
     margin-right: 15px;
     color: var(--accent);
-    font-weight: bold;
+    font-weight: 600;
     text-decoration: none;
 }
 
@@ -200,7 +211,7 @@ sup {
 
 .report-link a {
     color: var(--accent);
-    font-weight: bold;
+    font-weight: 600;
     text-decoration: none;
 }
 
@@ -271,7 +282,7 @@ code {
     color: var(--accent);
 }
 
-/* Tamaños de la monoespaciada (va al final para mandar sobre lo anterior) */
-nav, .contact-links { font-size: 0.8em; }
+/* Tamaños (va al final para mandar sobre lo anterior) */
+nav, .contact-links { font-size: 0.9em; }
 .subtitle, .meta, .cv-date, .report-link, footer { font-size: 0.78em; }
 .cv-body .report-link { font-size: 0.78em; }
