@@ -1,4 +1,4 @@
-// Página personal: collage pintado con ceras, animado.
+// /beach: collage pintado con ceras, animado (página aparte de la web académica).
 // - Se pinta una vez en capas (fondo, cielo, mar, panel, palmeras).
 // - Luego se anima: tortugas nadando (stop-motion), palmeras con brisa,
 //   tiras de cielo que se deslizan y algún glitch de vez en cuando.

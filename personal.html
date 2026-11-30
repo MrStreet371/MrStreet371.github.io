@@ -6,55 +6,70 @@
     <title>Personal – Cayetano Hernández Sánchez</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;1,400&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="personal.css">
+    <style>
+        .music-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 14px;
+        }
+        .music-list iframe { display: block; border-radius: 12px; }
+        .beach-link { text-decoration: none; }
+        @media (max-width: 600px) {
+            .music-list { grid-template-columns: 1fr; }
+        }
+    </style>
 </head>
-<body class="personal">
+<body>
 
-    <!-- ===================== CABECERA: collage pintado y animado ===================== -->
-    <header class="hero" id="hero">
-        <canvas id="collage" role="img" aria-label="Hand-painted collage: a piece of sky, a painted sea with two turtles swimming, palm trees and small glitches"></canvas>
+    <header>
         <nav>
             <ul>
-                <li><a href="index.html">home</a></li>
-                <li><a href="cv.html">cv</a></li>
-                <li><a href="personal.html" class="active">personal</a></li>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="cv.html">CV</a></li>
+                <li><a href="personal.html" class="active">Personal</a></li>
             </ul>
         </nav>
-        <h1 class="hero-title" id="hero-title">a little bit more<br>about me</h1>
     </header>
 
-    <!-- ===================== TROZOS ===================== -->
-    <main class="pieces">
-        <section class="piece piece-teal">
-            <h2 class="label">creative writing</h2>
+    <main>
+        <section>
+            <h1>A little bit more about me 🌴🌊</h1>
+
+            <h2>Creative Writing</h2>
             <p>I write short science fiction stories, which I occasionally publish here:</p>
-            <p><a href="https://mrstreet-fictions.netlify.app" target="_blank" rel="noopener noreferrer">→ visit my fiction space</a></p>
+            <p class="contact-links">
+                <a href="https://mrstreet-fictions.netlify.app" target="_blank" rel="noopener noreferrer">Visit my fiction space</a>
+            </p>
         </section>
 
-        <section class="piece piece-white">
-            <h2 class="label">outreach</h2>
+        <hr>
+
+        <section>
+            <h2>Outreach</h2>
             <p>I am passionate about sharing knowledge and bringing science closer to everyone. I participate in outreach activities and workshops to engage with the community.</p>
         </section>
 
-        <section class="piece piece-sea">
-            <h2 class="label">some of my most estimated tracks :)</h2>
+        <hr>
+
+        <section>
+            <h2>Some of my most estimated tracks :)</h2>
             <div class="music-list">
-                <iframe src="https://open.spotify.com/embed/track/2jEjxOyKqMpkcThWl697hf" width="100%" height="80" frameborder="0" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify track 1"></iframe>
-                <iframe src="https://open.spotify.com/embed/track/7BRb7eJMdTKelRPZRhBjye" width="100%" height="80" frameborder="0" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify track 2"></iframe>
-                <iframe src="https://open.spotify.com/embed/track/6b37xrsNCWYIUphFBazqD6" width="100%" height="80" frameborder="0" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify track 3"></iframe>
-                <iframe src="https://open.spotify.com/embed/track/1AZ1fGDfDtaCg0CQOrQ7ni" width="100%" height="80" frameborder="0" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify track 4"></iframe>
-                <iframe src="https://open.spotify.com/embed/track/0HlMshB5JmZjPNbOuOgFHN" width="100%" height="80" frameborder="0" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify track 5"></iframe>
-                <iframe src="https://open.spotify.com/embed/track/10tzk7ZRjwnLKd3gjKLtTA" width="100%" height="80" frameborder="0" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify track 6"></iframe>
+                <iframe src="https://open.spotify.com/embed/track/2jEjxOyKqMpkcThWl697hf" width="100%" height="152" frameborder="0" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify track 1"></iframe>
+                <iframe src="https://open.spotify.com/embed/track/7BRb7eJMdTKelRPZRhBjye" width="100%" height="152" frameborder="0" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify track 2"></iframe>
+                <iframe src="https://open.spotify.com/embed/track/6b37xrsNCWYIUphFBazqD6" width="100%" height="152" frameborder="0" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify track 3"></iframe>
+                <iframe src="https://open.spotify.com/embed/track/1AZ1fGDfDtaCg0CQOrQ7ni" width="100%" height="152" frameborder="0" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify track 4"></iframe>
+                <iframe src="https://open.spotify.com/embed/track/0HlMshB5JmZjPNbOuOgFHN" width="100%" height="152" frameborder="0" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify track 5"></iframe>
+                <iframe src="https://open.spotify.com/embed/track/10tzk7ZRjwnLKd3gjKLtTA" width="100%" height="152" frameborder="0" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify track 6"></iframe>
             </div>
         </section>
     </main>
 
     <footer>
-        <p>&copy; 2026 Cayetano Hernández Sánchez</p>
+        <p>&copy; 2026 Cayetano Hernández Sánchez · <a class="beach-link" href="beach/" title="a little beach">🐢</a></p>
     </footer>
 
-    <script src="personal.js"></script>
 </body>
 </html>

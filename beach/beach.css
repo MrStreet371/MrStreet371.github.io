@@ -1,10 +1,10 @@
 /* =====================================================================
-   Página personal: collage pintado con ceras (versión "F").
+   /beach: collage pintado con ceras (versión "F"), página aparte.
    Fondo menta claro, trozos de cielo y mar, palmeras dibujadas,
-   tortugas nadando y algún glitch. El dibujo lo hace personal.js.
+   tortugas nadando y algún glitch. El dibujo lo hace beach.js.
    ===================================================================== */
 
-body.personal {
+body.beach {
     --mint: #e9f5f2;
     --ink: #10131a;
     --blue: #1f3fd6;
@@ -19,9 +19,14 @@ body.personal {
     font-size: 14.5px;
     line-height: 1.65;
     background-color: var(--mint);
-    background-image: var(--paint-mint, none);   /* textura de cera que genera personal.js */
+    background-image: var(--paint-mint, none);   /* textura de cera que genera beach.js */
 }
-body.personal ::selection { background: #bfe3ec; }
+body.beach ::selection { background: #bfe3ec; }
+
+/* lo básico que antes venía de style.css */
+.beach nav ul { list-style: none; display: flex; }
+.beach nav a { text-decoration: none; }
+.beach h1, .beach h2 { font-family: inherit; }
 
 /* ---------- Cabecera ---------- */
 .hero {
@@ -143,7 +148,7 @@ body.personal ::selection { background: #bfe3ec; }
 }
 .music-list iframe { display: block; border-radius: 12px; }
 
-body.personal footer {
+body.beach footer {
     max-width: 1080px;
     margin: 30px auto 0;
     padding: 14px clamp(16px, 4vw, 40px) 30px;
