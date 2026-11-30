@@ -16,7 +16,52 @@
             margin-top: 14px;
         }
         .music-list iframe { display: block; border-radius: 12px; }
-        .beach-link { text-decoration: none; }
+        /* Easter egg: una tortuguita medio dormida en el pie */
+        .egg {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            color: var(--muted);
+            cursor: pointer;
+        }
+        .egg, .egg:hover { text-decoration: none; }
+        .egg-turtle {
+            display: inline-block;
+            opacity: .3;
+            filter: grayscale(1);
+            transition: opacity .3s, filter .3s;
+        }
+        .egg-hint {
+            opacity: 0;
+            transform: translateX(-4px);
+            transition: opacity .3s, transform .3s;
+            font-size: .9em;
+        }
+        .egg:hover .egg-turtle,
+        .egg:focus-visible .egg-turtle {
+            opacity: 1;
+            filter: none;
+            animation: wiggle .6s ease-in-out infinite;
+        }
+        .egg:hover .egg-hint,
+        .egg:focus-visible .egg-hint { opacity: 1; transform: none; }
+        .egg.swim .egg-turtle {
+            opacity: 1;
+            filter: none;
+            animation: none;
+            transition: transform .55s ease-in, opacity .55s ease-in;
+            transform: translateX(90px) rotate(8deg);
+            opacity: 0;
+        }
+        .egg.swim .egg-hint { opacity: 0; }
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-8deg); }
+            50%      { transform: rotate(8deg) translateY(-1px); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .egg:hover .egg-turtle { animation: none; }
+        }
         @media (max-width: 600px) {
             .music-list { grid-template-columns: 1fr; }
         }
@@ -50,6 +95,7 @@
         <section>
             <h2>Outreach</h2>
             <p>I am passionate about sharing knowledge and bringing science closer to everyone. I participate in outreach activities and workshops to engage with the community.</p>
+            <p>You may find me at <a href="https://fseneca.es/secyt26/" target="_blank" rel="noopener noreferrer">SECyT 2026</a>.</p>
         </section>
 
         <hr>
@@ -68,8 +114,22 @@
     </main>
 
     <footer>
-        <p>&copy; 2026 Cayetano Hernández Sánchez · <a class="beach-link" href="beach/" title="a little beach">🐢</a></p>
+        <p>&copy; 2026 Cayetano Hernández Sánchez · <a class="egg" href="beach/" aria-label="a secret beach"><span class="egg-turtle" aria-hidden="true">🐢</span><span class="egg-hint" aria-hidden="true">shh…</span></a></p>
     </footer>
 
+    <script>
+        // al hacer click, la tortuga se va nadando antes de llevarte a la playa
+        (function () {
+            const egg = document.querySelector(".egg");
+            if (!egg || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            egg.addEventListener("click", e => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                egg.classList.add("swim");
+                setTimeout(() => { window.location.href = egg.href; }, 520);
+            });
+            window.addEventListener("pageshow", () => egg.classList.remove("swim"));
+        })();
+    </script>
 </body>
 </html>

@@ -85,6 +85,51 @@ body.beach ::selection { background: #bfe3ec; }
     pointer-events: none;
 }
 
+/* ---------- Notita de "has encontrado la playa" ---------- */
+.note {
+    position: absolute;
+    z-index: 3;
+    left: clamp(20px, 4vw, 56px);
+    top: calc(clamp(64px, 6.6vw, 96px) + clamp(30px, 3.5vw, 54px) * 2.4 + 20px);
+    width: 270px;
+    padding: 14px 16px 12px;
+    background-color: #fbfdfc;
+    background-image: var(--paint-white, none);
+    background-size: 420px 420px;
+    box-shadow: 0 14px 24px -18px rgba(16, 19, 26, .6);
+    font-size: 12.5px;
+    line-height: 1.55;
+    transform: rotate(-2.2deg);
+    animation: note-in .7s .4s both cubic-bezier(.2, .8, .3, 1.25);
+}
+.note::before {   /* trozo de cinta */
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 42%;
+    width: 70px;
+    height: 20px;
+    background: rgba(255, 74, 28, .32);
+    transform: rotate(4deg);
+}
+.note p { margin: 0 0 4px; }
+.note b { font-weight: 500; }
+.note .tip { margin: 8px 0 0; font-size: 11.5px; color: rgba(16, 19, 26, .62); }
+.note .tip + .tip { margin-top: 2px; }
+@keyframes note-in {
+    from { opacity: 0; transform: translateY(12px) rotate(-7deg); }
+    to   { opacity: 1; transform: rotate(-2.2deg); }
+}
+/* en móvil la nota va debajo de la cabecera */
+.note.note-flow {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    max-width: 340px;
+    margin: 22px auto 0;
+}
+
 /* ---------- Trozos de abajo ---------- */
 .pieces {
     max-width: 1080px;
@@ -160,6 +205,7 @@ body.beach footer {
 /* ---------- Móvil ---------- */
 @media (max-width: 760px) {
     .hero { height: auto; aspect-ratio: 390 / 600; }
+    .note.note-flow { margin-left: 16px; margin-right: 16px; }
     .pieces { grid-template-columns: 1fr; gap: 26px; }
     .piece { grid-column: 1 / -1 !important; margin-top: 0 !important; transform: none !important; }
     .music-list { grid-template-columns: 1fr; }

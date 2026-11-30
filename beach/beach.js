@@ -424,7 +424,9 @@
             { x: cx - 80, y: cy + 40, a: -.2, v: 0, spr: small, s: L.turtles[1], frame: 3 },
         ];
 
-        S = { L, bg, tex, TW, sun, sea, seaPath, seaBox, panel, palms, turtles, bubbles: [] };
+        S = { L, bg, tex, TW, sun, sea, seaPath, seaBox, panel, palms, turtles, bubbles: [], small, smallS: L.turtles[1] };
+        placeNote(mobile);
+        updateCount();
         canvas.classList.add("ready");
     }
 
@@ -435,10 +437,46 @@
         const r = hero.getBoundingClientRect();
         mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
         mouse.inSea = pointIn(S.seaPath, mouse.x, mouse.y);
+        hero.style.cursor = mouse.inSea ? "pointer" : "";
     });
     hero.addEventListener("pointerleave", () => { mouse.inSea = false; });
     const probe = document.createElement("canvas").getContext("2d");
     const pointIn = (path, x, y) => probe.isPointInPath(path, x, y);
+
+    /* --- easter egg: cada click en el mar trae una tortuga nueva --- */
+    const MAX_TURTLES = 14;
+    const note = document.getElementById("note");
+    const countEl = document.getElementById("turtle-count");
+    function placeNote(mobile) {
+        if (!note) return;
+        const pieces = document.querySelector(".pieces");
+        if (mobile && note.parentNode === hero && pieces) {
+            pieces.parentNode.insertBefore(note, pieces);
+            note.classList.add("note-flow");
+        } else if (!mobile && note.parentNode !== hero) {
+            hero.appendChild(note);
+            note.classList.remove("note-flow");
+        }
+    }
+    function updateCount() {
+        if (!countEl || !S) return;
+        const n = S.turtles.length;
+        let msg = `turtles in the sea: ${n}`;
+        if (n >= MAX_TURTLES) msg += " · the sea is full. the turtles thank you 🐢";
+        else if (n >= 10) msg += " · ok, this is getting serious";
+        else if (n >= 5) msg += " · a turtle train!";
+        countEl.textContent = msg;
+    }
+    hero.addEventListener("click", e => {
+        if (!S) return;
+        const r = hero.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+        if (!pointIn(S.seaPath, x, y)) return;
+        for (let i = 0; i < 7; i++) S.bubbles.push({ x: x + (Math.random() - .5) * 24, y: y + (Math.random() - .5) * 12, r: 2 + Math.random() * 4, life: Math.random() * 500 });
+        if (S.turtles.length >= MAX_TURTLES) { updateCount(); return; }
+        S.turtles.push({ x, y, a: Math.random() * 6.283, v: 0, spr: S.small, s: S.smallS, frame: Math.random() * 8 });
+        updateCount();
+        if (reduceMotion) frame(performance.now());
+    });
 
     function randomSeaPoint() {
         const [x0, y0, x1, y1] = S.seaBox;
@@ -462,16 +500,20 @@
     }
 
     function updateTurtles(dt, now) {
-        const [mom, baby] = S.turtles;
+        const mom = S.turtles[0];
         const k = H / 900;
         if (mouse.inSea) mom.target = { x: mouse.x, y: mouse.y };
         else if (!mom.target || mom.target.fromMouse) mom.target = randomSeaPoint();
         if (mouse.inSea) mom.target.fromMouse = true;
         const dist = steer(mom, mom.target, dt, .045 * k, .0016);
         if (!mouse.inSea && dist < 30) mom.target = randomSeaPoint();
-        // la pequeña sigue a la grande
-        const behind = { x: mom.x - Math.cos(mom.a) * mom.s * 3.2, y: mom.y - Math.sin(mom.a) * mom.s * 3.2 + 10 };
-        steer(baby, behind, dt, .06 * k, .0022);
+        // cada tortuga sigue a la de delante: un trenecito
+        for (let i = 1; i < S.turtles.length; i++) {
+            const lead = S.turtles[i - 1], t = S.turtles[i];
+            const gap = i === 1 ? mom.s * 3.2 : (lead.s + t.s) * 1.8;
+            const behind = { x: lead.x - Math.cos(lead.a) * gap, y: lead.y - Math.sin(lead.a) * gap + (i === 1 ? 10 : 0) };
+            steer(t, behind, dt, .06 * k, .0022);
+        }
         // que no se salgan del mar
         for (const t of S.turtles) {
             if (!pointIn(S.seaPath, t.x, t.y)) {
@@ -485,7 +527,7 @@
         }
         // burbujitas
         if (Math.random() < dt * .0012) {
-            const t = S.turtles[Math.random() < .7 ? 0 : 1];
+            const t = S.turtles[Math.floor(Math.random() * S.turtles.length)];
             S.bubbles.push({ x: t.x + Math.cos(t.a) * t.s * 1.4, y: t.y + Math.sin(t.a) * t.s * 1.4, r: 2 + Math.random() * 3, life: 0 });
         }
         S.bubbles.forEach(b => { b.life += dt; b.y -= dt * .012; b.x += Math.sin(b.life / 300) * .2; });
