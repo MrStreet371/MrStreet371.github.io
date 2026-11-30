@@ -105,14 +105,21 @@
        Capas: lienzos fuera de pantalla con su propia posición
        ===================================================================== */
     let DPR = Math.min(2, window.devicePixelRatio || 1);
+    let LDPR = Math.min(1.5, DPR);   // las capas pintadas no necesitan tanta resolución
+    let made = [];                   // lienzos creados, para liberarlos al salir de la página
     function layer(x, y, w, h) {
         x = Math.floor(x); y = Math.floor(y); w = Math.ceil(w); h = Math.ceil(h);
         const c = document.createElement("canvas");
-        c.width = Math.max(1, Math.round(w * DPR));
-        c.height = Math.max(1, Math.round(h * DPR));
+        c.width = Math.max(1, Math.round(w * LDPR));
+        c.height = Math.max(1, Math.round(h * LDPR));
+        made.push(c);
         const ctx = c.getContext("2d");
-        ctx.setTransform(DPR, 0, 0, DPR, -x * DPR, -y * DPR);   // se dibuja en coordenadas de la cabecera
+        ctx.setTransform(LDPR, 0, 0, LDPR, -x * LDPR, -y * LDPR);   // se dibuja en coordenadas de la cabecera
         return { c, ctx, x, y, w, h };
+    }
+    function release() {
+        made.forEach(c => { c.width = c.height = 0; });
+        made = [];
     }
     const put = (ctx, L, dx = 0, dy = 0) => ctx.drawImage(L.c, L.x + dx, L.y + dy, L.w, L.h);
 
@@ -249,9 +256,10 @@
         for (let v = 0; v < 2; v++) {
             sets.push(POSES.map(a => {
                 const c = document.createElement("canvas");
-                c.width = c.height = Math.round(size * DPR);
+                c.width = c.height = Math.round(size * LDPR);
+                made.push(c);
                 const ctx = c.getContext("2d");
-                ctx.setTransform(DPR, 0, 0, DPR, size / 2 * DPR, size / 2 * DPR);
+                ctx.setTransform(LDPR, 0, 0, LDPR, size / 2 * LDPR, size / 2 * LDPR);
                 const p = turtlePose(s, a);
                 crayon(ctx, p, ["#3f9a49", "#6cbf5a", "#2f7a3a", "#a6d86a"], { box: [-s * 1.5, -s * 1.8, s * 1.7, s * 1.8], base: "#4fae55", n: Math.round(900 * (s / 26) ** 2) + 120, lmin: 3, lmax: 9 });
                 ctx.strokeStyle = "#121418"; ctx.lineWidth = 1.6; ctx.stroke(p);
@@ -289,7 +297,9 @@
                 t.beginPath(); t.moveTo(x0, y0); t.lineTo(x0 + ex, y0 + ey); t.stroke();
             }
         }
-        return `url(${c.toDataURL()})`;
+        const url = `url(${c.toDataURL()})`;
+        c.width = c.height = 0;
+        return url;
     }
     rnd = mulberry32(7);
     const bodyStyle = document.body.style;
@@ -310,7 +320,9 @@
     let W = 0, H = 0, S = null;   // S = escena (capas + posiciones)
 
     function build() {
+        release();
         DPR = Math.min(2, window.devicePixelRatio || 1);
+        LDPR = Math.min(1.5, DPR);
         W = hero.clientWidth; H = hero.clientHeight;
         canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
         rnd = mulberry32(44);
@@ -396,8 +408,9 @@
 
         // --- palmeras (cada una en su capa, para mecerlas) ---
         const palms = L.palms.map((p, i) => {
-            const pad = p.R * 1.5;
-            const Lp = layer(p.cx - pad, p.cy - pad * .75, W + 60 - (p.cx - pad), H + 40 - (p.cy - pad * .75));
+            const x0 = Math.min(p.cx - p.R * 1.35, p.bx - p.R * .2), y0 = p.cy - p.R * .8;
+            const x1 = Math.min(W + 30, Math.max(p.cx + p.R * 1.35, p.bx + p.R * .2));
+            const Lp = layer(x0, y0, x1 - x0, H + 30 - y0);
             rnd = mulberry32(100 + i);
             illoPalm(Lp.ctx, p);
             return { L: Lp, bx: p.bx, by: p.by, phase: i * 1.7 };
@@ -467,7 +480,8 @@
                 t.y = Math.max(y0 + 30, Math.min(y1 - 30, t.y));
             }
             // aletas: stop-motion a ~8 fps, más rápido cuanto más rápido nada
-            t.frame += dt * (.004 + t.v * .12);
+            t.frame += dt * (.004 + Math.max(0, t.v) * .12);
+            if (!Number.isFinite(t.frame)) t.frame = 0;
         }
         // burbujitas
         if (Math.random() < dt * .0012) {
@@ -479,9 +493,10 @@
     }
 
     function drawTurtle(t, now) {
-        const boil = Math.floor(now / 260) % 2;               // la cera "tiembla" un poco
-        const pose = Math.floor(t.frame) % POSES.length;
+        const boil = mod(Math.floor(now / 260), 2);          // la cera "tiembla" un poco
+        const pose = mod(Math.floor(t.frame), POSES.length);
         const img = t.spr.sets[boil][pose], size = t.spr.size;
+        if (!img) return;
         ctx.save();
         ctx.translate(t.x, t.y);
         ctx.rotate(t.a);
@@ -566,8 +581,10 @@
     let last = performance.now(), visible = true, running = false;
     function loop(now) {
         running = false;
-        const dt = Math.min(80, now - last);
-        last = now;
+        // el primer instante que da el navegador puede ser anterior a "last":
+        // nunca dejamos que el paso de tiempo sea negativo
+        const dt = Math.max(0, Math.min(80, now - last));
+        last = Math.max(last, now);
         if (!reduceMotion) updateTurtles(dt, now);
         frame(now);
         if (!reduceMotion && visible) {
@@ -588,6 +605,19 @@
         if ("IntersectionObserver" in window) {
             new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) start(); }).observe(hero);
         }
+        window.addEventListener("pagehide", () => {
+            visible = false;
+            release();
+            S = null;
+            canvas.width = canvas.height = 0;
+        });
+        window.addEventListener("pageshow", e => {
+            if (!e.persisted) return;
+            build();
+            visible = true;
+            running = false;
+            start();
+        });
         let rt, lastW = W;
         window.addEventListener("resize", () => {
             clearTimeout(rt);
