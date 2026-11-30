@@ -5,7 +5,6 @@
     --accent: #0d7a75;        /* turquesa oscuro, legible sobre blanco */
     --accent-dark: #095c58;
     --accent-soft: #e2f3f1;   /* fondo de etiquetas */
-    --aqua: #7fd1c5;          /* aguamarina clara (borde foto) */
     --sun: #e9b824;           /* amarillo */
     --line: #e3ebe9;
     --mono: "IBM Plex Mono", Menlo, Consolas, monospace;
@@ -95,7 +94,7 @@ nav a.active {
     max-width: 200px; /* Tamaño máximo de ancho para la foto */
     height: auto;      /* Mantiene la proporción de aspecto */
     border-radius: 50%; /* Esto hace la foto redonda */
-    border: 4px solid var(--aqua); /* borde aguamarina */
+    border: none;
     margin-bottom: 20px; /* Espacio debajo de la foto */
     display: block; /* Opcional: para centrarla sola más fácil */
     margin-left: auto; /* Opcional: para centrarla sola */
@@ -172,10 +171,13 @@ nav a.active {
     margin: 0 6px 6px 0;
 }
 
+/* Separador: olita pixel turquesa */
 hr {
     border: none;
-    border-top: 2px solid var(--line);
-    margin: 30px 0;
+    height: 8px;
+    margin: 34px 0;
+    opacity: .7;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' shape-rendering='crispEdges' fill='%230d7a75'%3E%3Crect x='0' y='4' width='4' height='2'/%3E%3Crect x='4' y='2' width='4' height='2'/%3E%3Crect x='8' y='0' width='4' height='2'/%3E%3Crect x='12' y='2' width='4' height='2'/%3E%3Crect x='16' y='4' width='4' height='2'/%3E%3Crect x='20' y='6' width='4' height='2'/%3E%3C/svg%3E") repeat-x;
 }
 
 footer {

@@ -6,100 +6,9 @@
     <title>Personal – Cayetano Hernández Sánchez</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=Silkscreen&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap">
     <link rel="stylesheet" href="style.css">
-    <style>
-        /* ===== Página personal: modo "terminal en el fondo del mar" ===== */
-        body.personal {
-            --sea: #1c3fae;
-            --sea-light: #2a51c9;
-            --foam: #f4f7ff;
-            --sun: #ffd84a;
-            --shell: #7fe0b4;
-            background: var(--sea);
-            color: var(--foam);
-            font-family: var(--mono);
-            font-size: 16px;
-            max-width: 900px;
-        }
-        body.personal ::selection { background: var(--sun); color: var(--sea); }
-
-        body.personal nav ul { border-bottom: 2px dashed rgba(244,247,255,.5); }
-        body.personal nav a { color: var(--foam); }
-        body.personal nav a.active { color: var(--sun); border-bottom: 3px solid var(--sun); }
-
-        body.personal h1 {
-            font-family: "Silkscreen", var(--mono);
-            font-weight: 400;
-            font-size: clamp(1.4em, 4.5vw, 2.2em);
-            line-height: 1.25;
-            margin: 40px 0 8px;
-        }
-        .cursor {
-            display: inline-block;
-            width: .55em; height: 1em;
-            background: var(--sun);
-            vertical-align: -0.12em;
-            margin-left: 6px;
-            animation: blink 1s steps(1) infinite;
-        }
-        @keyframes blink { 50% { opacity: 0; } }
-
-        .prompt { color: var(--shell); margin: 0 0 28px; font-size: .9em; }
-
-        .personal-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 24px;
-        }
-        .card {
-            position: relative;
-            background: var(--sea-light);
-            border: 3px solid var(--foam);
-            box-shadow: 8px 8px 0 rgba(0, 0, 20, .45);   /* sombra "pixel", sin difuminar */
-            padding: 4px 20px 16px;
-            transition: transform .15s steps(3), box-shadow .15s steps(3);
-        }
-        .card:hover {
-            transform: translate(-3px, -3px);
-            box-shadow: 11px 11px 0 rgba(0, 0, 20, .45);
-        }
-        .card h2 {
-            font-size: 1em;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: .06em;
-            color: var(--sun);
-        }
-        .card h2::before { content: "> "; color: var(--shell); }
-        .card a { color: var(--sun); font-weight: 600; }
-        .card a:hover { text-decoration-color: var(--foam); }
-        .card-wide { grid-column: 1 / -1; }
-
-        .music-list {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-        .music-list iframe { border-radius: 0; display: block; border: 2px solid var(--foam); }
-
-        body.personal footer { color: rgba(244,247,255,.7); border-top: 2px dashed rgba(244,247,255,.5); }
-        .hint { color: var(--shell); }
-
-        /* Capa de pixel art (tortuga + burbujas) por encima de todo, sin bloquear clics */
-        #sea-canvas {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 10;
-        }
-
-        @media (max-width: 700px) {
-            .personal-grid, .music-list { grid-template-columns: 1fr; }
-        }
-    </style>
+    <link rel="stylesheet" href="personal.css">
 </head>
 <body class="personal">
 
@@ -114,46 +23,95 @@
     </header>
 
     <main>
-        <section class="personal-section">
-            <h1>A little bit more about me 🌴🌊<span class="cursor" aria-hidden="true"></span></h1>
-            <p class="prompt">~/cayetano $ cat hobbies.txt</p>
+        <!-- ===================== HERO / COLLAGE ===================== -->
+        <section class="hero">
+            <p class="path">/home/cayetano/personal <span>· last modified: summer</span></p>
+            <h1>a little bit more about me<span class="cursor" aria-hidden="true"></span></h1>
 
-            <div class="personal-grid">
+            <div class="hero-collage">
+<pre class="code" aria-hidden="true">typedef struct {
+    float lat, lon;
+    char *name;
+} place_t;
 
-                <article class="card">
-                    <h2>Creative Writing</h2>
-                    <p>I write short science fiction stories, which I occasionally publish here:</p>
-                    <p>
-                        <a href="https://mrstreet-fictions.netlify.app" target="_blank" rel="noopener noreferrer">Visit my fiction space</a>
-                    </p>
-                </article>
+place_t home = {38.35, -0.48, "alicante"};
+place_t now  = {59.86, 17.64, "uppsala"};
 
-                <article class="card">
-                    <h2>Outreach</h2>
-                    <p>I am passionate about sharing knowledge and bringing science closer to everyone. I participate in outreach activities and workshops to engage with the community.</p>
-                </article>
+<i>/* sun: 0xFFD27A */</i>
 
-                <article class="card card-wide">
-                    <h2>Some of my most estimated tracks :)</h2>
-                    <div class="music-list">
-                        <iframe src="https://open.spotify.com/embed/track/2jEjxOyKqMpkcThWl697hf" width="100%" height="152" frameborder="0" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-                        <iframe src="https://open.spotify.com/embed/track/7BRb7eJMdTKelRPZRhBjye" width="100%" height="152" frameborder="0" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-                        <iframe src="https://open.spotify.com/embed/track/6b37xrsNCWYIUphFBazqD6" width="100%" height="152" frameborder="0" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-                        <iframe src="https://open.spotify.com/embed/track/1AZ1fGDfDtaCg0CQOrQ7ni" width="100%" height="152" frameborder="0" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-                        <iframe src="https://open.spotify.com/embed/track/0HlMshB5JmZjPNbOuOgFHN" width="100%" height="152" frameborder="0" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-                        <iframe src="https://open.spotify.com/embed/track/10tzk7ZRjwnLKd3gjKLtTA" width="100%" height="152" frameborder="0" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-                    </div>
-                </article>
+while (summer) {
+    drift(&amp;now, &amp;home);
+    sleep(late);
+}
 
+<i>/* sea: 0x3D8FD6 */</i>
+static inline int f(int a) {
+    return (a &lt;&lt; 1) ^ 0x9E;
+}
+<i>// end</i></pre>
+
+                <figure class="sky" id="sky-figure" aria-hidden="true">
+                    <canvas id="sky"></canvas>
+                    <span class="anno" style="top: 9%;  left: 34%;">0x1F &nbsp;0x2A &nbsp;&nbsp;0x3D &nbsp;0x8F</span>
+                    <span class="anno" style="top: 24%; left: 52%;">lat 38.35N · lon 0.48W</span>
+                    <span class="anno" style="top: 47%; left: 8%;">while (summer) { drift(); }</span>
+                    <span class="anno" style="top: 63%; left: 60%;">0b01010110</span>
+                    <span class="anno" style="top: 72%; left: 60%;">0xC0FFEE</span>
+                    <span class="anno" style="top: 85%; left: 22%;">uint8_t sky[] = {0x3d, 0x8f, 0xd6};</span>
+                </figure>
             </div>
         </section>
+
+        <!-- ===================== SLIPS ===================== -->
+        <div class="slips">
+
+            <section class="slip slip-term" aria-label="Interactive terminal">
+                <h2 class="label"><span>00 — tty1 · bash</span><span class="hex">80×24</span></h2>
+                <div class="terminal" id="terminal">
+                    <div class="term-out" id="term-out" aria-live="polite"></div>
+                    <label class="term-line">
+                        <span class="term-prompt">guest@beach:~$</span>
+                        <input id="term-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type a command">
+                    </label>
+                </div>
+            </section>
+
+            <section class="slip slip-map" id="map-slip">
+                <h2 class="label"><span>01 — home → now</span><span class="hex">0x01</span></h2>
+                <canvas id="map" role="img" aria-label="Dot map of Europe with a route from Alicante, Spain, to Uppsala, Sweden"></canvas>
+                <p class="caption">alicante → uppsala · ≈ 2,700 km as the crow flies</p>
+            </section>
+
+            <section class="slip slip-stories">
+                <h2 class="label"><span>02 — creative_writing.txt</span><span class="hex">0x02</span></h2>
+                <p>I write short science fiction stories, which I occasionally publish here:</p>
+                <p><a href="https://mrstreet-fictions.netlify.app" target="_blank" rel="noopener noreferrer">→ visit my fiction space</a></p>
+            </section>
+
+            <section class="slip slip-outreach">
+                <h2 class="label"><span>03 — outreach.md</span><span class="hex">0x03</span></h2>
+                <p>I am passionate about sharing knowledge and bringing science closer to everyone. I participate in outreach activities and workshops to engage with the community.</p>
+            </section>
+
+            <section class="slip slip-music" id="music-slip">
+                <h2 class="label"><span>04 — tracks.m3u · some of my most estimated tracks :)</span><span class="hex">0x04</span></h2>
+                <div class="music-list">
+                    <iframe src="https://open.spotify.com/embed/track/2jEjxOyKqMpkcThWl697hf" width="100%" height="80" frameborder="0" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify track 1"></iframe>
+                    <iframe src="https://open.spotify.com/embed/track/7BRb7eJMdTKelRPZRhBjye" width="100%" height="80" frameborder="0" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify track 2"></iframe>
+                    <iframe src="https://open.spotify.com/embed/track/6b37xrsNCWYIUphFBazqD6" width="100%" height="80" frameborder="0" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify track 3"></iframe>
+                    <iframe src="https://open.spotify.com/embed/track/1AZ1fGDfDtaCg0CQOrQ7ni" width="100%" height="80" frameborder="0" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify track 4"></iframe>
+                    <iframe src="https://open.spotify.com/embed/track/0HlMshB5JmZjPNbOuOgFHN" width="100%" height="80" frameborder="0" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify track 5"></iframe>
+                    <iframe src="https://open.spotify.com/embed/track/10tzk7ZRjwnLKd3gjKLtTA" width="100%" height="80" frameborder="0" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify track 6"></iframe>
+                </div>
+            </section>
+        </div>
     </main>
 
     <footer>
-        <p>&copy; 2026 Cayetano Hernández Sánchez · <span class="hint">psst: move the mouse, a turtle is following you 🐢</span></p>
+        <p>&copy; 2026 Cayetano Hernández Sánchez <span class="dim">· try <code>neofetch</code> in the terminal</span></p>
     </footer>
 
-    <canvas id="sea-canvas" aria-hidden="true"></canvas>
-    <script src="turtle.js"></script>
+    <div class="readout" id="readout" aria-hidden="true"></div>
+    <script src="personal.js"></script>
 </body>
 </html>
