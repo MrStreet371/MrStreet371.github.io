@@ -1,0 +1,161 @@
+/* =====================================================================
+   Página personal: collage pintado con ceras (versión "F").
+   Fondo menta claro, trozos de cielo y mar, palmeras dibujadas,
+   tortugas nadando y algún glitch. El dibujo lo hace personal.js.
+   ===================================================================== */
+
+body.personal {
+    --mint: #e9f5f2;
+    --ink: #10131a;
+    --blue: #1f3fd6;
+    --red: #ff4a1c;
+    --teal: #3ab7b9;
+    --sea: #2a78d6;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    color: var(--ink);
+    font-family: "IBM Plex Mono", Menlo, Consolas, monospace;
+    font-size: 14.5px;
+    line-height: 1.65;
+    background-color: var(--mint);
+    background-image: var(--paint-mint, none);   /* textura de cera que genera personal.js */
+}
+body.personal ::selection { background: #bfe3ec; }
+
+/* ---------- Cabecera ---------- */
+.hero {
+    position: relative;
+    height: clamp(560px, 62vw, 900px);
+    overflow: hidden;
+}
+.hero canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    opacity: 0;
+    transition: opacity .6s ease;
+}
+.hero canvas.ready { opacity: 1; }
+/* grano suave por encima del collage */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: .22;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3  0 0 0 0 .35  0 0 0 0 .4  0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.hero nav {
+    position: absolute;
+    top: 26px;
+    left: clamp(20px, 4vw, 56px);
+    z-index: 2;
+}
+.hero nav ul {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    gap: 26px;
+    font-size: 13px;
+    letter-spacing: .04em;
+}
+.hero nav a { color: var(--ink); font-weight: 400; }
+.hero nav a.active { border-bottom: 2px solid var(--red); }
+
+.hero-title {
+    position: absolute;
+    z-index: 2;
+    left: clamp(20px, 4vw, 56px);
+    top: clamp(64px, 6.6vw, 96px);
+    margin: 0;
+    font-weight: 300;
+    font-size: clamp(30px, 3.5vw, 54px);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    pointer-events: none;
+}
+
+/* ---------- Trozos de abajo ---------- */
+.pieces {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 40px clamp(16px, 4vw, 40px) 20px;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 34px 28px;
+    align-items: start;
+}
+.piece {
+    position: relative;
+    padding: 20px 24px 22px;
+    background-color: #fff;
+    background-size: 420px 420px;
+    box-shadow: 0 18px 30px -26px rgba(16, 19, 26, .55);
+}
+.piece-teal {
+    grid-column: 1 / span 5;
+    background-color: var(--teal);
+    background-image: var(--paint-teal, none);
+    transform: rotate(-.8deg);
+}
+.piece-white {
+    grid-column: 7 / span 6;
+    margin-top: 46px;
+    background-image: var(--paint-white, none);
+    transform: rotate(.5deg);
+}
+.piece-sea {
+    grid-column: 1 / -1;
+    background-color: var(--sea);
+    background-image: var(--paint-sea, none);
+    transform: rotate(-.25deg);
+    color: #fff;
+}
+.label {
+    margin: 0 0 10px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+.label::before { content: "✦ "; color: var(--red); }
+.piece p { margin: 0 0 10px; }
+.piece p:last-child { margin-bottom: 0; }
+.piece a {
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--red);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+.piece a:hover { color: var(--blue); }
+
+.music-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+.music-list iframe { display: block; border-radius: 12px; }
+
+body.personal footer {
+    max-width: 1080px;
+    margin: 30px auto 0;
+    padding: 14px clamp(16px, 4vw, 40px) 30px;
+    border-top: 0;
+    font-size: .75em;
+    color: rgba(16, 19, 26, .6);
+}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 760px) {
+    .hero { height: auto; aspect-ratio: 390 / 600; }
+    .pieces { grid-template-columns: 1fr; gap: 26px; }
+    .piece { grid-column: 1 / -1 !important; margin-top: 0 !important; transform: none !important; }
+    .music-list { grid-template-columns: 1fr; }
+}
