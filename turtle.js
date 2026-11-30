@@ -5,6 +5,13 @@
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
 
+    // Colores de burbujas/chispas desde el CSS de la página (con valores por defecto)
+    const css = getComputedStyle(document.body);
+    const cssVar = (name, fallback) => css.getPropertyValue(name).trim() || fallback;
+    const BUBBLE = cssVar("--bubble", "#e6f0ff");
+    const BUBBLE_DOT = cssVar("--bubble-dot", "#cfe3ff");
+    const SPARKS = [cssVar("--sun", "#ffd84a"), cssVar("--coral", "#f4f7ff")];
+
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const P = 6;            // tamaño de cada "pixel" del pixel art, en px de pantalla
@@ -73,7 +80,7 @@
             kind: "spark", x, y,
             vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
             life: 0, max: 35 + Math.random() * 20,
-            color: Math.random() < 0.5 ? "#ffd84a" : "#f4f7ff",
+            color: SPARKS[Math.random() < 0.5 ? 0 : 1],
         });
     }
 
@@ -93,6 +100,12 @@
         onMove(e);
         for (let i = 0; i < 14; i++) spawnSpark(e.clientX, e.clientY);
     }, { passive: true });
+
+    // Comando "turtle" de la terminal: fiesta de burbujas y estrellitas
+    window.addEventListener("turtle:party", () => {
+        for (let i = 0; i < 24; i++) spawnSpark(turtle.x, turtle.y);
+        for (let i = 0; i < 10; i++) spawnBubble(turtle.x + (Math.random() - 0.5) * W, turtle.y, Math.random() < 0.5);
+    });
 
     function drawTurtle() {
         const rows = FRAMES[turtle.frame];
@@ -120,11 +133,11 @@
             ctx.fillStyle = p.color;
             ctx.fillRect(x, y, P, P);
         } else if (p.kind === "dot") {
-            ctx.fillStyle = "#cfe3ff";
+            ctx.fillStyle = BUBBLE_DOT;
             ctx.fillRect(x, y, P, P);
         } else {
             // burbuja de 4x4 pixels con hueco en medio
-            ctx.fillStyle = "#e6f0ff";
+            ctx.fillStyle = BUBBLE;
             const s = P - 2;   // burbujas un poco más finas que la tortuga
             ctx.fillRect(x + s, y, s * 2, s);
             ctx.fillRect(x + s, y + s * 3, s * 2, s);

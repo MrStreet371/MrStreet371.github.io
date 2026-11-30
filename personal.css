@@ -1,0 +1,352 @@
+/* =====================================================================
+   Página personal: "ordenador viejo en un chiringuito de playa"
+   Paleta de sol desteñido (definida en style.css) + algunos pasteles.
+   ===================================================================== */
+
+body.personal {
+    --win: #fffaf0;           /* fondo de las ventanas */
+    --sky: #9fd3e0;
+    --mint: #b9e0c4;
+    --peach: #f4b6a6;
+    --bubble: #ffffff;
+    --bubble-dot: #7cc4d4;
+    font-family: var(--mono);
+    font-size: 15px;
+    max-width: 980px;
+    background: transparent;
+}
+html:has(body.personal) { overflow-x: clip; }
+
+/* ---------- Paisaje de fondo ---------- */
+.scene {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    /* cielo en franjas, de azul pálido a crema cálido en el horizonte */
+    background: linear-gradient(to bottom,
+        #bfe3ea 0 10%, #c9e8e9 10% 20%, #d4ece6 20% 30%,
+        #e0efe1 30% 40%, #ecefd9 40% 50%, #f7edd2 50% 64%);
+}
+.scene .sea {
+    position: absolute;
+    left: 0; right: 0;
+    top: 64%;
+    height: 22%;
+    background: linear-gradient(to bottom,
+        #a6dcd3 0 22%, #8ccfc5 22% 46%, #6fc0b7 46% 72%, #55b1aa 72% 100%);
+}
+/* espuma pixel en la orilla */
+.scene .sea::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -6px;
+    height: 8px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' shape-rendering='crispEdges' fill='%23fffaf0'%3E%3Crect x='0' y='4' width='6' height='4'/%3E%3Crect x='6' y='2' width='6' height='6'/%3E%3Crect x='12' y='0' width='6' height='8'/%3E%3Crect x='18' y='2' width='6' height='6'/%3E%3C/svg%3E") repeat-x;
+}
+.scene .sand {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 14%;
+    background:
+        radial-gradient(#d9bd84 1.5px, transparent 1.6px) 0 0 / 22px 18px,
+        linear-gradient(to bottom, #f3e0b4 0 40%, #edd6a0 40% 100%);
+}
+.scene .sun {
+    position: absolute;
+    width: clamp(110px, 16vw, 180px);
+    top: 120px;
+    right: 7vw;
+    image-rendering: pixelated;
+    opacity: .95;
+}
+.scene .cloud {
+    position: absolute;
+    width: 120px;
+    height: 40px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 4' shape-rendering='crispEdges' fill='%23fffaf0'%3E%3Crect x='3' y='0' width='3' height='1'/%3E%3Crect x='1' y='1' width='7' height='1'/%3E%3Crect x='7' y='1' width='2' height='1'/%3E%3Crect x='0' y='2' width='12' height='1'/%3E%3Crect x='1' y='3' width='10' height='1'/%3E%3C/svg%3E") no-repeat center / contain;
+    animation: drift 110s linear infinite;
+}
+.scene .cloud-1 { top: 60px;  animation-delay: -30s; }
+.scene .cloud-2 { top: 190px; width: 80px; animation-duration: 160s; animation-delay: -100s; opacity: .8; }
+@keyframes drift {
+    from { transform: translateX(-160px); }
+    to   { transform: translateX(110vw); }
+}
+
+/* ---------- Barra de menú tipo ordenador antiguo ---------- */
+body.personal nav ul {
+    align-items: center;
+    background: var(--win);
+    border: 2px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+    padding: 6px 14px;
+    margin-top: 6px;
+}
+body.personal nav a { color: var(--ink); }
+body.personal .clock {
+    margin-left: auto;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+/* ---------- Cabecera ---------- */
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin: 36px 0 34px;
+}
+body.personal h1 {
+    font-family: "Silkscreen", var(--mono);
+    font-weight: 400;
+    font-size: clamp(1.5em, 4.6vw, 2.5em);
+    line-height: 1.2;
+    letter-spacing: 0;
+    margin: 0 0 10px;
+    text-shadow: 3px 3px 0 var(--sun);
+}
+.cursor {
+    display: inline-block;
+    width: .5em;
+    height: .9em;
+    background: var(--coral);
+    vertical-align: -0.08em;
+    margin-left: 8px;
+    animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+.prompt { color: var(--accent); margin: 0; }
+.hand-note, .hand {
+    font-family: "Caveat", cursive;
+    color: var(--coral);
+}
+.hand-note {
+    font-size: 1.6em;
+    margin: 6px 0 0;
+    transform: rotate(-3deg);
+    transform-origin: left;
+}
+
+.polaroid {
+    flex: none;
+    position: relative;
+    width: 210px;
+    margin: 0 18px 0 0;
+    padding: 10px 10px 4px;
+    background: #fffdf7;
+    box-shadow: 4px 6px 0 rgba(58, 47, 40, .22);
+    transform: rotate(4deg);
+}
+.polaroid img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: 50% 40%;
+    filter: saturate(.85) sepia(.12) contrast(1.03);   /* un poco desteñida */
+}
+.polaroid figcaption {
+    font-family: "Caveat", cursive;
+    font-size: 1.5em;
+    text-align: center;
+    color: var(--ink);
+}
+/* trozo de cinta adhesiva */
+.polaroid::before {
+    content: "";
+    position: absolute;
+    top: -12px; left: 50%;
+    width: 80px; height: 24px;
+    background: rgba(242, 182, 50, .55);
+    transform: translateX(-50%) rotate(-6deg);
+}
+
+/* ---------- Escritorio con ventanas ---------- */
+.desktop {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    grid-template-areas:
+        "term     map"
+        "stories  outreach"
+        "music    music";
+    gap: 30px 28px;
+    align-items: start;
+}
+.win-terminal { grid-area: term;     --bar: var(--coral); --r: -0.6deg; }
+.win-map      { grid-area: map;      --bar: var(--sun);   --r: 1.2deg; }
+.win-stories  { grid-area: stories;  --bar: var(--sky);   --r: 0.8deg; }
+.win-outreach { grid-area: outreach; --bar: var(--mint);  --r: -1deg; }
+.win-music    { grid-area: music;    --bar: var(--peach); --r: 0deg; }
+
+.window {
+    --dx: 0px;
+    --dy: 0px;
+    position: relative;
+    z-index: 1;
+    background: var(--win);
+    border: 2px solid var(--ink);
+    box-shadow: 5px 5px 0 var(--ink);
+    min-width: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(var(--r));
+}
+.window.dragging { box-shadow: 9px 9px 0 var(--ink); }
+.window.flash { animation: flash .9s steps(2) 2; }
+@keyframes flash { 50% { box-shadow: 5px 5px 0 var(--ink), 0 0 0 5px var(--sun); } }
+
+.titlebar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 6px 4px 10px;
+    border-bottom: 2px solid var(--ink);
+    /* rayitas horizontales, como las ventanas de los Mac antiguos */
+    background: repeating-linear-gradient(to bottom, var(--bar) 0 3px, color-mix(in srgb, var(--bar) 80%, #fff) 3px 5px);
+    font-family: "Silkscreen", var(--mono);
+    font-size: 12px;
+    user-select: none;
+}
+.title {
+    background: var(--bar);
+    padding: 0 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.buttons { display: flex; gap: 4px; flex: none; }
+.buttons b {
+    display: grid;
+    place-items: center;
+    width: 16px; height: 16px;
+    border: 2px solid var(--ink);
+    background: var(--win);
+    font: 600 11px/1 var(--mono);
+    cursor: pointer;
+}
+@media (min-width: 800px) and (pointer: fine) {
+    .titlebar { cursor: grab; }
+    .window.dragging .titlebar { cursor: grabbing; }
+}
+.window.collapsed .window-body { display: none; }
+
+.window-body { padding: 4px 18px 14px; }
+.window-body h2 {
+    font-size: 1em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--accent);
+}
+.window-body a { color: var(--accent); font-weight: 600; }
+
+/* ---------- Terminal ---------- */
+.terminal {
+    background: #2b231e;
+    color: var(--paper);
+    padding: 12px 14px;
+    height: 280px;
+    overflow-y: auto;
+    font-size: 13.5px;
+    line-height: 1.5;
+    cursor: text;
+}
+.term-out div { white-space: pre-wrap; word-break: break-word; }
+.term-out .cmd { color: #c9bfae; }
+.term-out .cmd::before { content: "guest@beach:~$ "; color: var(--sun); }
+.term-out .dim { color: #a99a86; }
+.term-out a { color: var(--sun); }
+.term-line { display: flex; gap: 8px; align-items: baseline; }
+.term-prompt { color: var(--sun); white-space: nowrap; }
+#term-in {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    outline: 0;
+    color: var(--paper);
+    font: inherit;
+    caret-color: var(--coral);
+    padding: 0;
+}
+
+/* ---------- Mapa ---------- */
+.win-map .window-body { padding: 12px 14px 10px; text-align: center; }
+#map {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    image-rendering: pixelated;
+    border: 2px solid var(--ink);
+}
+.map-caption { font-size: .85em; margin: 8px 0 0; line-height: 1.5; }
+.map-caption .hand { font-size: 1.4em; }
+.dot { display: inline-block; width: 9px; height: 9px; margin: 0 4px 0 2px; }
+.dot-alc { background: var(--coral); }
+.dot-upp { background: var(--accent); }
+
+/* ---------- Música ---------- */
+.music-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 14px;
+}
+.music-list iframe { display: block; border-radius: 12px; }
+
+/* ---------- Pegatinas ---------- */
+.sticker {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    z-index: 999;   /* pegadas "encima de la pantalla" */
+    width: 68px;
+    transform: rotate(var(--r));
+    pointer-events: none;
+    /* borde blanco de pegatina + sombra */
+    filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(3px 4px 0 rgba(58,47,40,.25));
+}
+.sticker svg { display: block; width: 100%; height: auto; }
+
+/* ---------- Pie ---------- */
+body.personal footer {
+    margin-top: 50px;
+    background: var(--win);
+    border: 2px solid var(--ink);
+    padding: 4px 14px;
+    color: var(--muted);
+    font-size: .75em;
+}
+.hint { color: var(--accent); }
+body.personal code { background: #efe4cd; }
+
+/* Capa de pixel art (tortuga + burbujas), sin bloquear clics */
+#sea-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 760px) {
+    .hero { flex-direction: column; align-items: flex-start; }
+    .polaroid { align-self: center; width: 190px; margin: 10px 0 0; }
+    .hand-note { display: none; }
+    .desktop {
+        grid-template-columns: 1fr;
+        grid-template-areas: "term" "map" "stories" "outreach" "music";
+    }
+    .window { --r: 0deg !important; }
+    .music-list { grid-template-columns: 1fr; }
+    .sticker { display: none; }
+    .scene .sun { top: 250px; right: -10px; width: 110px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scene .cloud, .cursor { animation: none; }
+}
