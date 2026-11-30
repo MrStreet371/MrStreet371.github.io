@@ -1,3 +1,20 @@
+/* ---------- Paleta: turquesa (como la foto) + toque amarillo ---------- */
+:root {
+    --ink: #2b2f2e;
+    --muted: #5f6b69;
+    --accent: #0d7a75;        /* turquesa oscuro, legible sobre blanco */
+    --accent-dark: #095c58;
+    --accent-soft: #e2f3f1;   /* fondo de etiquetas */
+    --aqua: #7fd1c5;          /* aguamarina clara (borde foto) */
+    --sun: #e9b824;           /* amarillo */
+    --line: #e3ebe9;
+    --mono: "IBM Plex Mono", Menlo, Consolas, monospace;
+}
+
+::selection {
+    background: #ffe68a;
+}
+
 body {
     font-family: "EB Garamond", Garamond, "Times New Roman", serif;
     font-size: 19px;
@@ -5,13 +22,32 @@ body {
     margin: 0 auto;
     padding: 20px;
     line-height: 1.6;
-    color: #333;
+    color: var(--ink);
 }
 
-/* Títulos con la misma tipografía, peso algo más ligero (más elegante) */
+/* Títulos, menú y datos en monoespaciada (toque retro digital);
+   el texto corrido sigue en Garamond para que se lea bien */
+h1, h2, h3, nav, .subtitle, .meta, .contact-links, .tags,
+.btn, .cv-date, .report-link, footer {
+    font-family: var(--mono);
+}
+
 h1, h2, h3 {
     font-weight: 500;
-    letter-spacing: 0.01em;
+    letter-spacing: -0.01em;
+}
+
+h1 { font-size: 1.6em; }
+h2 { font-size: 1.35em; }
+h3 { font-size: 1.05em; }
+
+
+/* Subrayado amarillo al pasar el ratón por cualquier enlace */
+a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--sun);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
 }
 
 /* Menú de navegación */
@@ -20,29 +56,34 @@ nav ul {
     padding: 0;
     display: flex;
     gap: 20px;
-    border-bottom: 2px solid #eee;
+    border-bottom: 2px solid var(--line);
     padding-bottom: 10px;
 }
 
 nav a {
     text-decoration: none;
-    color: #0066cc;
+    color: var(--accent);
     font-weight: bold;
 }
 
 nav a.active {
-    color: #333;
-    border-bottom: 2px solid #333;
+    color: var(--ink);
+    border-bottom: 3px solid var(--sun);
 }
 
 /* Botón simple */
 .btn {
     display: inline-block;
-    background: #0066cc;
+    background: var(--accent);
     color: white;
     padding: 8px 15px;
     border-radius: 5px;
     text-decoration: none;
+    font-size: 0.8em;
+}
+
+.btn:hover {
+    background: var(--accent-dark);
 }
 
 /* style.css (Añadidos para la imagen) */
@@ -54,7 +95,7 @@ nav a.active {
     max-width: 200px; /* Tamaño máximo de ancho para la foto */
     height: auto;      /* Mantiene la proporción de aspecto */
     border-radius: 50%; /* Esto hace la foto redonda */
-    border: 3px solid #eee; /* Opcional: un borde fino */
+    border: 4px solid var(--aqua); /* borde aguamarina */
     margin-bottom: 20px; /* Espacio debajo de la foto */
     display: block; /* Opcional: para centrarla sola más fácil */
     margin-left: auto; /* Opcional: para centrarla sola */
@@ -92,13 +133,13 @@ nav a.active {
 }
 
 .subtitle {
-    color: #666;
+    color: var(--muted);
     margin-top: 4px;
 }
 
 .contact-links a {
     margin-right: 15px;
-    color: #0066cc;
+    color: var(--accent);
     font-weight: bold;
     text-decoration: none;
 }
@@ -116,15 +157,15 @@ nav a.active {
 }
 
 .meta {
-    color: #666;
+    color: var(--muted);
     font-size: 0.9em;
     margin-top: 2px;
 }
 
 .tags span {
     display: inline-block;
-    background: #eef4fb;
-    color: #0066cc;
+    background: var(--accent-soft);
+    color: var(--accent);
     padding: 2px 8px;
     border-radius: 4px;
     font-size: 0.8em;
@@ -133,14 +174,14 @@ nav a.active {
 
 hr {
     border: none;
-    border-top: 2px solid #eee;
+    border-top: 2px solid var(--line);
     margin: 30px 0;
 }
 
 footer {
     margin-top: 40px;
     padding-top: 10px;
-    border-top: 2px solid #eee;
+    border-top: 2px solid var(--line);
     color: #888;
     font-size: 0.9em;
 }
@@ -153,12 +194,12 @@ sup {
 /* Enlaces a los informes en PDF */
 .report-link {
     font-size: 0.9em;
-    color: #666;
+    color: var(--muted);
     margin-top: -6px;
 }
 
 .report-link a {
-    color: #0066cc;
+    color: var(--accent);
     font-weight: bold;
     text-decoration: none;
 }
@@ -181,7 +222,7 @@ sup {
 }
 
 .cv-date {
-    color: #666;
+    color: var(--muted);
 }
 
 .cv-body ul {
@@ -191,7 +232,7 @@ sup {
 }
 
 .cv-note {
-    color: #666;
+    color: var(--muted);
     font-size: 0.9em;
 }
 
@@ -227,5 +268,10 @@ code {
 
 /* Enlaces dentro de las entradas del CV, con el azul de la web */
 .cv-body a {
-    color: #0066cc;
+    color: var(--accent);
 }
+
+/* Tamaños de la monoespaciada (va al final para mandar sobre lo anterior) */
+nav, .contact-links { font-size: 0.8em; }
+.subtitle, .meta, .cv-date, .report-link, footer { font-size: 0.78em; }
+.cv-body .report-link { font-size: 0.78em; }
