@@ -8,7 +8,7 @@
     --line: #e3ebe9;
     --mono: "IBM Plex Mono", Menlo, Consolas, monospace;
     --sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
-    --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
 }
 
 ::selection {
@@ -27,16 +27,16 @@ body {
 }
 
 /* Tipografía: texto en Instrument Sans, nombre y títulos grandes en
-   Instrument Serif, y fechas/datos en monoespaciada pequeña */
+   Source Serif 4, y fechas/datos en monoespaciada pequeña */
 .subtitle, .meta, .tags, .cv-date, .report-link, footer {
     font-family: var(--mono);
 }
 
 h1, h2 {
     font-family: var(--serif);
-    font-weight: 400;
-    letter-spacing: 0;
-    line-height: 1.05;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
 }
 h3 {
     font-family: var(--sans);
@@ -44,8 +44,8 @@ h3 {
     letter-spacing: -0.005em;
 }
 
-h1 { font-size: 2.6em; }
-h2 { font-size: 2em; }
+h1 { font-size: 2.15em; }
+h2 { font-size: 1.6em; }
 h3 { font-size: 1.1em; }
 
 
