@@ -1,11 +1,10 @@
-/* ---------- Paleta: turquesa (como la foto) + toque amarillo ---------- */
+/* ---------- Paleta: turquesa (como la foto) ---------- */
 :root {
     --ink: #2b2f2e;
     --muted: #5f6b69;
     --accent: #0d7a75;        /* turquesa oscuro, legible sobre blanco */
     --accent-dark: #095c58;
     --accent-soft: #e2f3f1;   /* fondo de etiquetas */
-    --sun: #e9b824;           /* amarillo */
     --line: #e3ebe9;
     --mono: "IBM Plex Mono", Menlo, Consolas, monospace;
     --sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
@@ -13,7 +12,7 @@
 }
 
 ::selection {
-    background: #ffe68a;
+    background: var(--accent-soft);
 }
 
 body {
@@ -53,10 +52,10 @@ h3 { font-size: 1.1em; }
 /* Enlaces sueltos en el texto, en turquesa */
 a { color: var(--accent); }
 
-/* Subrayado amarillo al pasar el ratón por cualquier enlace */
+/* Subrayado turquesa al pasar el ratón por cualquier enlace */
 a:hover {
     text-decoration: underline;
-    text-decoration-color: var(--sun);
+    text-decoration-color: var(--accent);
     text-decoration-thickness: 2px;
     text-underline-offset: 3px;
 }
@@ -79,7 +78,7 @@ nav a {
 
 nav a.active {
     color: var(--ink);
-    border-bottom: 3px solid var(--sun);
+    border-bottom: 3px solid var(--accent);
 }
 
 /* Botón simple */
