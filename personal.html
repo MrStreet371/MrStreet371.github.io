@@ -62,8 +62,25 @@
         @media (prefers-reduced-motion: reduce) {
             .egg:hover .egg-turtle { animation: none; }
         }
+        /* Sistema solar ASCII */
+        .solar {
+            font-family: var(--mono);
+            font-size: 11px;
+            line-height: 1.25;
+            color: #b8c4c2;
+            background: none;
+            margin: 18px auto 26px;
+            width: max-content;
+            max-width: 100%;
+            overflow: hidden;
+            user-select: none;
+        }
+        .solar .sun { color: var(--accent); font-weight: 600; }
+        .solar .planet { color: var(--ink); }
+        .solar .moon { color: var(--muted); }
         @media (max-width: 600px) {
             .music-list { grid-template-columns: 1fr; }
+            .solar { font-size: 8.5px; }
         }
     </style>
 </head>
@@ -82,6 +99,8 @@
     <main>
         <section>
             <h1>A little bit more about me 🌴🌊</h1>
+
+            <pre class="solar" id="solar" aria-hidden="true"></pre>
 
             <h2>Creative Writing</h2>
             <p>I write short science fiction stories, which I occasionally publish here:</p>
@@ -117,6 +136,7 @@
         <p>&copy; 2026 Cayetano Hernández Sánchez · <a class="egg" href="beach/" aria-label="a secret beach"><span class="egg-turtle" aria-hidden="true">🐢</span><span class="egg-hint" aria-hidden="true">shh…</span></a></p>
     </footer>
 
+    <script src="solar.js"></script>
     <script>
         // al hacer click, la tortuga se va nadando antes de llevarte a la playa
         (function () {
