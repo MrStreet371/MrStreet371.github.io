@@ -80,19 +80,20 @@
         .personal-intro {
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 24px;
+            justify-content: center;
+            gap: 40px;
+            margin: 18px 0 26px;
         }
-        .personal-intro h1 { margin: 0; }
+        .personal-intro .solar { margin: 0; }
         .personal-pic {
-            width: 130px;
-            height: 130px;
+            width: 150px;
+            height: 150px;
             flex: none;
             border-radius: 50%;
             object-fit: cover;
         }
         @media (max-width: 600px) {
-            .personal-intro { flex-direction: column-reverse; align-items: flex-start; }
+            .personal-intro { flex-direction: column; gap: 18px; }
             .personal-pic { width: 110px; height: 110px; }
         }
         /* Sistema solar ASCII */
@@ -131,12 +132,12 @@
 
     <main>
         <section>
-            <div class="personal-intro">
-                <h1>A little bit more about me 🌴🌊</h1>
-                <img src="assets/me1.jpg" alt="Photo of Cayetano Hernández Sánchez by a green door" class="personal-pic">
-            </div>
+            <h1>A little bit more about me 🌴🌊</h1>
 
-            <pre class="solar" id="solar" aria-hidden="true"></pre>
+            <div class="personal-intro">
+                <img src="assets/me1.jpg" alt="Photo of Cayetano Hernández Sánchez by a green door" class="personal-pic">
+                <pre class="solar" id="solar" aria-hidden="true"></pre>
+            </div>
 
             <h2>Creative Writing</h2>
             <p>I write short science fiction stories, which I occasionally publish here:</p>
