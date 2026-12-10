@@ -11,9 +11,9 @@
     <meta property="og:title" content="Personal – Cayetano Hernández Sánchez">
     <meta property="og:description" content="A little bit more about me: creative writing, outreach and some music.">
     <meta property="og:url" content="https://mrstreet371.github.io/personal.html">
-    <meta property="og:image" content="https://mrstreet371.github.io/assets/me1.jpg">
-    <meta property="og:image:width" content="1920">
-    <meta property="og:image:height" content="1920">
+    <meta property="og:image" content="https://mrstreet371.github.io/assets/me3.jpg">
+    <meta property="og:image:width" content="600">
+    <meta property="og:image:height" content="600">
     <meta property="og:image:alt" content="Photo of Cayetano Hernández Sánchez">
     <meta name="twitter:card" content="summary">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -77,6 +77,24 @@
         @media (prefers-reduced-motion: reduce) {
             .egg:hover .egg-turtle { animation: none; }
         }
+        .personal-intro {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+        .personal-intro h1 { margin: 0; }
+        .personal-pic {
+            width: 130px;
+            height: 130px;
+            flex: none;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        @media (max-width: 600px) {
+            .personal-intro { flex-direction: column-reverse; align-items: flex-start; }
+            .personal-pic { width: 110px; height: 110px; }
+        }
         /* Sistema solar ASCII */
         .solar {
             font-family: var(--mono);
@@ -113,7 +131,10 @@
 
     <main>
         <section>
-            <h1>A little bit more about me 🌴🌊</h1>
+            <div class="personal-intro">
+                <h1>A little bit more about me 🌴🌊</h1>
+                <img src="assets/me1.jpg" alt="Photo of Cayetano Hernández Sánchez by a green door" class="personal-pic">
+            </div>
 
             <pre class="solar" id="solar" aria-hidden="true"></pre>
 
