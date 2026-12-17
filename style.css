@@ -1,11 +1,11 @@
-/* ---------- Paleta: turquesa (como la foto) ---------- */
+/* ---------- Paleta: azul marino ---------- */
 :root {
-    --ink: #2b2f2e;
-    --muted: #5f6b69;
-    --accent: #0d7a75;        /* turquesa oscuro, legible sobre blanco */
-    --accent-dark: #095c58;
-    --accent-soft: #e2f3f1;   /* fondo de etiquetas */
-    --line: #e3ebe9;
+    --ink: #262b33;
+    --muted: #5f6672;
+    --accent: #1f3a68;        /* azul marino, legible sobre blanco */
+    --accent-dark: #142848;
+    --accent-soft: #e6ecf5;   /* fondo de etiquetas y selección */
+    --line: #e3e8ef;
     --mono: "IBM Plex Mono", Menlo, Consolas, monospace;
     --sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
     --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
@@ -49,10 +49,10 @@ h2 { font-size: 1.6em; }
 h3 { font-size: 1.1em; }
 
 
-/* Enlaces sueltos en el texto, en turquesa */
+/* Enlaces sueltos en el texto, en el color de acento */
 a { color: var(--accent); }
 
-/* Subrayado turquesa al pasar el ratón por cualquier enlace */
+/* Subrayado del color de acento al pasar el ratón por cualquier enlace */
 a:hover {
     text-decoration: underline;
     text-decoration-color: var(--accent);
